@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sanjna Rachakonda | Interactive Portfolio</title>
+  <style>
+    :root{
+      --bg:#f8fbff;
+      --bg2:#fff7fc;
+      --navy:#173b8f;
+      --blue:#4f8df7;
+      --blue2:#8fc7ff;
+      --lav:#d9c2ff;
+      --pink:#ffd7ee;
+      --rose:#ff9fd1;
+      --text:#24324a;
+      --muted:#6b7280;
+      --white:#ffffff;
+      --line:rgba(186, 215, 255, .7);
+      --shadow:0 16px 45px rgba(86, 145, 255, .14);
+      --shadow2:0 10px 28px rgba(255, 159, 209, .10);
+      --grad:linear-gradient(135deg,#5a8dff 0%, #8fc7ff 45%, #d3a6ff 100%);
+      --grad2:linear-gradient(135deg,#eff6ff 0%, #ffffff 50%, #fff4fb 100%);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family: Inter, ui-sans-serif, Arial, Helvetica, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at 0% 0%, #e8f2ff 0%, transparent 24%),
+        radial-gradient(circle at 100% 0%, #ffe8f5 0%, transparent 22%),
+        linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%);
+      line-height:1.65;
+    }
+    .floating{
+      position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:0;
+    }
+    .bubble{position:absolute; border-radius:999px; filter:blur(2px); opacity:.22;}
+    .b1{width:220px;height:220px;background:#dbeafe;top:80px;left:-40px}
+    .b2{width:160px;height:160px;background:#fce7f3;top:240px;right:40px}
+    .b3{width:120px;height:120px;background:#e9d5ff;top:840px;left:8%}
+    .b4{width:200px;height:200px;background:#dbeafe;top:1280px;right:-60px}
+    .b5{width:140px;height:140px;background:#fbcfe8;top:1780px;left:70%}
+
+    .container{position:relative; z-index:1; max-width:1160px; margin:0 auto; padding:18px 24px 56px;}
+    .topbar{
+      position:sticky; top:14px; z-index:5;
+      display:flex; justify-content:space-between; align-items:center;
+      gap:16px; padding:14px 18px; margin-bottom:18px;
+      background:rgba(255,255,255,.72); backdrop-filter:blur(14px);
+      border:1px solid rgba(255,255,255,.95); border-radius:20px; box-shadow:var(--shadow2);
+    }
+    .brand{font-weight:900; color:#173160; letter-spacing:.2px}
+    .topnav{display:flex; gap:10px; flex-wrap:wrap}
+    .pill{
+      text-decoration:none; color:#2c5fd3; font-weight:700; font-size:14px;
+      background:#fff; border:1px solid #e6efff; border-radius:999px;
+      padding:10px 14px; box-shadow:0 6px 18px rgba(79,141,247,.08);
+      transition:.2s ease;
+    }
+    .pill:hover{transform:translateY(-2px); background:linear-gradient(90deg,#eef5ff,#fff0f8)}
+
+    .hero{
+      margin-top:8px; background:rgba(255,255,255,.72); backdrop-filter: blur(14px);
+      border:1px solid rgba(255,255,255,.95); box-shadow:var(--shadow); border-radius:34px; overflow:hidden;
+    }
+    .hero-grid{
+      display:grid; grid-template-columns:1.35fr .85fr; gap:28px; padding:54px;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(219,234,254,.95), transparent 24%),
+        radial-gradient(circle at 90% 12%, rgba(252,231,243,.95), transparent 26%),
+        linear-gradient(135deg, rgba(255,255,255,.95), rgba(248,250,255,.95));
+    }
+    .eyebrow{
+      display:inline-block; padding:8px 14px; border-radius:999px; font-size:12px; font-weight:800;
+      letter-spacing:1px; text-transform:uppercase; color:#2b64dd;
+      background:linear-gradient(90deg,#e8f1ff,#ffeaf6); border:1px solid #e5efff; margin-bottom:16px;
+    }
+    h1{margin:0 0 14px; font-size:58px; line-height:1.01; color:#173160; letter-spacing:-1.6px;}
+    .hero p{margin:0; font-size:18px; color:#526175; max-width:700px;}
+    .cta-row{margin-top:22px; display:flex; flex-wrap:wrap; gap:12px;}
+    .btn{
+      display:inline-block; text-decoration:none; font-weight:800; font-size:14px;
+      padding:12px 18px; border-radius:14px; transition:.2s ease;
+    }
+    .btn-primary{background:var(--grad); color:#fff; box-shadow:0 12px 24px rgba(113,153,255,.25);}
+    .btn-secondary{background:#fff; color:#3561cb; border:1px solid #deebff;}
+    .btn:hover{transform:translateY(-2px) scale(1.01)}
+    .mini-tags{margin-top:18px;}
+    .mini-tags span{
+      display:inline-block; margin:0 8px 8px 0; padding:8px 12px; border-radius:999px; background:#fff;
+      border:1px solid #e8efff; color:#4464b4; font-size:13px; font-weight:700; box-shadow:0 6px 18px rgba(79,141,247,.08);
+    }
+
+    .profile-card{
+      background:linear-gradient(180deg, rgba(255,255,255,.96), rgba(243,248,255,.92));
+      border:1px solid #e4eeff; border-radius:28px; padding:26px; box-shadow:var(--shadow2);
+      display:flex; flex-direction:column; justify-content:center; min-height:100%;
+    }
+    .avatar{display:none}
+.avatar-img{width:110px;height:110px;border-radius:50%;object-fit:cover;box-shadow:0 12px 24px rgba(113,153,255,.25);margin-bottom:18px;border:3px solid white}
+      width:100px; height:100px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+      font-size:34px; font-weight:800; color:#fff; background:var(--grad);
+      box-shadow:0 12px 24px rgba(113,153,255,.25); margin-bottom:18px;
+    }
+    .profile-card h3{margin:0 0 10px; color:#22468e; font-size:24px;}
+    .profile-card p{margin:6px 0; color:#5c6b81; font-size:15px}
+
+    .section{
+      margin-top:26px; background:rgba(255,255,255,.74); border:1px solid rgba(255,255,255,.95);
+      box-shadow:var(--shadow); border-radius:28px; padding:30px;
+    }
+    .section-title{margin:0 0 6px; font-size:31px; color:#173160; letter-spacing:-.5px;}
+    .section-sub{margin:0 0 22px; color:#6a7485;}
+    .grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:18px;}
+    .grid-2{display:grid; grid-template-columns:1fr 1fr; gap:18px;}
+
+    .card{
+      background:var(--grad2); border:1px solid var(--line); border-radius:24px; padding:22px;
+      box-shadow:0 8px 25px rgba(36,50,74,.05); transition:.22s ease;
+    }
+    .card:hover{
+      transform:translateY(-4px);
+      box-shadow:0 16px 36px rgba(36,50,74,.10);
+    }
+    .stat-num{
+      font-size:34px; font-weight:900; margin-bottom:8px; background:var(--grad);
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; color:transparent;
+    }
+
+    details{
+      background:linear-gradient(135deg,#ffffff,#f9fbff);
+      border:1px solid var(--line);
+      border-radius:22px;
+      padding:0;
+      box-shadow:0 8px 25px rgba(36,50,74,.04);
+      overflow:hidden;
+      transition:.2s ease;
+    }
+    details + details{margin-top:14px}
+    details[open]{box-shadow:0 14px 32px rgba(36,50,74,.08)}
+    summary{
+      list-style:none; cursor:pointer; padding:18px 22px;
+      display:flex; justify-content:space-between; align-items:center; gap:16px;
+      font-weight:700; color:#21448c;
+    }
+    summary::-webkit-details-marker{display:none}
+    .summary-left{display:flex; flex-direction:column}
+    .role{font-weight:800; color:#21448c; font-size:18px; margin-bottom:2px;}
+    .time{color:#768296; font-size:14px;}
+    .chev{
+      min-width:32px; height:32px; border-radius:999px; display:flex; align-items:center; justify-content:center;
+      background:linear-gradient(90deg,#eef5ff,#fff0f8); color:#3561cb; font-size:18px; transition:.2s ease;
+    }
+    details[open] .chev{transform:rotate(45deg)}
+    .details-content{padding:0 22px 20px 22px; color:#506075}
+    ul{padding-left:18px; margin:8px 0 0;}
+    li{margin-bottom:8px}
+
+    .project-card h3{margin:0 0 8px; color:#21448c;}
+    .project-top{
+      display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:6px;
+    }
+    .chip{
+      display:inline-block; padding:7px 10px; border-radius:999px; font-size:12px; font-weight:800;
+      color:#3561cb; background:linear-gradient(90deg,#eef5ff,#fff0f8); border:1px solid #deebff;
+    }
+    .project-links{margin-top:14px; display:flex; gap:10px; flex-wrap:wrap}
+    .soft-box{
+      margin-top:16px; padding:16px 18px; border-radius:18px; background:linear-gradient(90deg,#eef5ff,#fff0f8);
+      border:1px solid #e6efff; color:#566378;
+    }
+    .tags{display:flex; flex-wrap:wrap; gap:10px;}
+    .tag{
+      padding:9px 13px; border-radius:999px; font-size:13px; font-weight:700; color:#3561cb;
+      background:linear-gradient(90deg,#eef5ff,#fff0f8); border:1px solid #deebff; transition:.18s ease;
+    }
+    .tag:hover{transform:scale(1.05)}
+    .contact-grid{display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px;}
+    .contact-card a{color:#2a64df; text-decoration:none; font-weight:700; word-break:break-word;}
+    .label{
+      display:block; font-size:12px; text-transform:uppercase; letter-spacing:1px; color:#7b8699; margin-bottom:6px; font-weight:800;
+    }
+    footer{text-align:center; color:#7a8597; font-size:14px; padding:18px 0 6px;}
+
+    @media (max-width:960px){
+      .hero-grid,.grid-2,.grid-3,.contact-grid{grid-template-columns:1fr}
+      h1{font-size:42px}
+      .container{padding:12px 16px 40px}
+      .hero-grid{padding:28px}
+      .section{padding:22px}
+      .topbar{position:static}
+    }
+  </style>
+</head>
+<body>
+  <div class="floating">
+    <div class="bubble b1"></div>
+    <div class="bubble b2"></div>
+    <div class="bubble b3"></div>
+    <div class="bubble b4"></div>
+    <div class="bubble b5"></div>
+  </div>
+
+  <div class="container">
+    <div class="topbar">
+      <div class="brand">Sanjna Rachakonda</div>
+      <div class="topnav">
+        <a class="pill" href="#about">About</a>
+        <a class="pill" href="#experience">Experience</a>
+        <a class="pill" href="#projects">Projects</a>
+        <a class="pill" href="#skills">Skills</a>
+        <a class="pill" href="#contact">Contact</a>
+      </div>
+    </div>
+
+    <header class="hero">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">Virginia Tech • CMDA • Math + AI + CS</div>
+          <h1>Sanjna Rachakonda</h1>
+          <p>
+            Data-driven, creative, and technically grounded. I’m a Virginia Tech student who blends
+            software engineering, analytics, AI, accessibility research, and product thinking to build
+            solutions that are useful, polished, and people-focused.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#projects">Explore My Work</a>
+            <a class="btn btn-secondary" href="mailto:sanjna.rachakonda@gmail.com">Email Me</a>
+            <a class="btn btn-secondary" href="https://www.linkedin.com/in/sanjna-rachakonda/" target="_blank">LinkedIn</a>
+          </div>
+          <div class="mini-tags">
+            <span>AI + Cloud</span>
+            <span>Software Engineering</span>
+            <span>Data Science</span>
+            <span>Accessibility</span>
+            <span>Product Thinking</span>
+          </div>
+        </div>
+
+        <div class="profile-card">
+          <img src="IMG_1770.jpg" alt="Sanjna Headshot" class="avatar-img">
+          <h3>Quick Snapshot</h3>
+          <p><strong>School:</strong> Virginia Tech</p>
+          <p><strong>Major:</strong> Computational Modeling and Data Analytics</p>
+          <p><strong>Minors:</strong> Math, AI, and CS</p>
+          <p><strong>Graduation:</strong> May 2027</p>
+          <p><strong>GPA:</strong> 3.5 Dean’s List</p>
+          <p><strong>Incoming:</strong> IBM AI and Cloud Intern, specializing in watsonx.ai</p>
+          <p><strong>Based in:</strong> McLean, Virginia</p>
+        </div>
+      </div>
+    </header>
+
+    <section class="section" id="about">
+      <h2 class="section-title">About Me</h2>
+      <p class="section-sub">
+        I enjoy solving problems at the intersection of data, engineering, and user experience. My work has included building full-stack tools, automating reporting systems, supporting students through technical consulting, and improving accessibility through research-based design.
+      </p>
+      <div class="grid-3">
+        <div class="card">
+          <div class="stat-num">100+</div>
+          <div>students included in usability testing that improved navigation and task success in accessibility-focused platform research.</div>
+        </div>
+        <div class="card">
+          <div class="stat-num">96%</div>
+          <div>execution-time reduction achieved by automating QA reporting workflows with Python and Excel.</div>
+        </div>
+        <div class="card">
+          <div class="stat-num">85%</div>
+          <div>approximate model accuracy reached in a customer churn machine learning project using 10K+ customer records.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="experience">
+      <h2 class="section-title">Experience</h2>
+      <p class="section-sub">Click each role to expand details.</p>
+
+      <details open>
+        <summary>
+          <div class="summary-left">
+            <div class="role">AI and Cloud Intern — IBM</div>
+            <div class="time">Summer 2026</div>
+          </div>
+          <div class="chev">+</div>
+        </summary>
+        <div class="details-content">
+          Specializing in IBM’s watsonx.ai and gaining experience with enterprise AI tools and cloud-based solutions.
+        </div>
+      </details>
+
+      <details>
+        <summary>
+          <div class="summary-left">
+            <div class="role">Computational Modeling and Data Analytics Consultant — Virginia Tech</div>
+            <div class="time">Dec 2025 – Present</div>
+          </div>
+          <div class="chev">+</div>
+        </summary>
+        <div class="details-content">
+          <ul>
+            <li>Hosted multiweekly office hours supporting CMDA students.</li>
+            <li>Partnered with 10 professors to revise curriculum, contributing to a 20% increase in course enrollment and a 15% improvement in average final exam scores.</li>
+            <li>Led 10+ review sessions resulting in a 35% improvement in student retention and comprehension.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details>
+        <summary>
+          <div class="summary-left">
+            <div class="role">Program Management &amp; Technology Analyst Intern — WR Berkley</div>
+            <div class="time">June 2025 – August 2025</div>
+          </div>
+          <div class="chev">+</div>
+        </summary>
+        <div class="details-content">
+          <ul>
+            <li>Automated QA reporting with Python and Excel, reducing execution time by 96% and boosting throughput by 300%.</li>
+            <li>Worked with engineers and QA teams to improve specifications, efficiency, and system quality.</li>
+            <li>Built SOPs, KPI dashboards, and centralized documentation to support better workflows and decisions.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details>
+        <summary>
+          <div class="summary-left">
+            <div class="role">Undergraduate Researcher — OpenDSA Accessibility, Virginia Tech</div>
+            <div class="time">Jan 2025 – May 2025</div>
+          </div>
+          <div class="chev">+</div>
+        </summary>
+        <div class="details-content">
+          <ul>
+            <li>Conducted usability testing with 100+ students and reduced navigation errors by 40%.</li>
+            <li>Created 7 course content bundles, reducing module setup time by 50%.</li>
+            <li>Translated mixed-method research into recommendations adopted in later platform releases.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details>
+        <summary>
+          <div class="summary-left">
+            <div class="role">Data Science Analyst Intern — Lynkie</div>
+            <div class="time">Aug 2024 – Nov 2024</div>
+          </div>
+          <div class="chev">+</div>
+        </summary>
+        <div class="details-content">
+          <ul>
+            <li>Performed 100+ statistical analyses using Python and SQL to monitor feature adoption.</li>
+            <li>Built 2 Tableau dashboards that increased executive data adoption by 22%.</li>
+            <li>Worked with 7 product managers to reduce miscommunication-driven rework by 35%.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details>
+        <summary>
+          <div class="summary-left">
+            <div class="role">Code for Good Developer — JPMorgan Chase</div>
+            <div class="time">Sep 2024 – Oct 2024</div>
+          </div>
+          <div class="chev">+</div>
+        </summary>
+        <div class="details-content">
+          <ul>
+            <li>Selected from 10,000+ applicants to develop a nonprofit-facing web application.</li>
+            <li>Managed a 10-sprint roadmap and improved app usability by 40% through iterative user testing.</li>
+            <li>Presented findings to executives and nonprofit stakeholders.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details>
+        <summary>
+          <div class="summary-left">
+            <div class="role">Software Engineer Intern — SMPL-C</div>
+            <div class="time">May 2024 – Aug 2024</div>
+          </div>
+          <div class="chev">+</div>
+        </summary>
+        <div class="details-content">
+          <ul>
+            <li>Designed and deployed a React/Node.js full-stack application that improved student resource access by 35%.</li>
+            <li>Refactored backend API logic to reduce data errors by 20%.</li>
+          </ul>
+        </div>
+      </details>
+    </section>
+
+    <section class="section" id="projects">
+      <h2 class="section-title">Featured Projects</h2>
+      <p class="section-sub">Interactive cards with quick actions.</p>
+      <div class="grid-2">
+        <div class="card project-card">
+          <div class="project-top">
+            <h3>Customer Churn Prediction</h3>
+            <span class="chip">Machine Learning</span>
+          </div>
+          <div><strong>Tools:</strong> Python, Tableau, Excel, AWS</div>
+          <p>
+            Developed supervised machine learning models on 10K+ customer records, reaching about 85% accuracy.
+            Built a Tableau dashboard to visualize churn by segment and suggested retention strategies projected to reduce churn by 15%.
+          </p>
+          <div class="project-links">
+            <a class="pill" href="#skills">View Skills Used</a>
+            <a class="pill" href="mailto:sanjna.rachakonda@gmail.com?subject=Question%20about%20your%20Customer%20Churn%20Prediction%20project">Ask About This Project</a>
+          </div>
+        </div>
+
+        <div class="card project-card">
+          <div class="project-top">
+            <h3>Course Scheduling App</h3>
+            <span class="chip">Software Development</span>
+          </div>
+          <div><strong>Tools:</strong> Java, GUI, File I/O</div>
+          <p>
+            Created an interactive scheduling tool for managing course and student data. Improved data validation
+            and integrity checks while reducing manual processing time by 60%.
+          </p>
+          <div class="project-links">
+            <a class="pill" href="#experience">See Related Experience</a>
+            <a class="pill" href="mailto:sanjna.rachakonda@gmail.com?subject=Question%20about%20your%20Course%20Scheduling%20App">Ask About This Project</a>
+          </div>
+        </div>
+      </div>
+      <div class="soft-box">
+        <strong>What I bring:</strong> analytical thinking, polished communication, cross-functional collaboration, and a strong interest in building systems that are both efficient and user-friendly.
+      </div>
+    </section>
+
+    <section class="section" id="skills">
+      <h2 class="section-title">Skills</h2>
+      <p class="section-sub">Hover over the tags for a more interactive feel.</p>
+      <div class="card">
+        <div class="tags">
+          <span class="tag">Python</span>
+          <span class="tag">Java</span>
+          <span class="tag">R</span>
+          <span class="tag">SQL</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">TypeScript</span>
+          <span class="tag">Swift</span>
+          <span class="tag">SwiftUI</span>
+          <span class="tag">C</span>
+          <span class="tag">C++</span>
+          <span class="tag">MATLAB</span>
+          <span class="tag">Tableau</span>
+          <span class="tag">Power BI</span>
+          <span class="tag">Excel</span>
+          <span class="tag">Pandas</span>
+          <span class="tag">NumPy</span>
+          <span class="tag">Scikit-learn</span>
+          <span class="tag">AWS</span>
+          <span class="tag">Git</span>
+          <span class="tag">JIRA</span>
+          <span class="tag">Confluence</span>
+        </div>
+        <div class="soft-box">
+          Methods include regression, classification, hypothesis testing, A/B testing, predictive modeling, KPI development, stakeholder communication, and process improvement.
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <h2 class="section-title">Contact</h2>
+      <p class="section-sub">Direct links so recruiters can reach out fast.</p>
+      <div class="contact-grid">
+        <div class="card contact-card">
+          <span class="label">Email</span>
+          <a href="mailto:sanjna.rachakonda@gmail.com">sanjna.rachakonda@gmail.com</a>
+        </div>
+        <div class="card contact-card">
+          <span class="label">Phone</span>
+          <a href="tel:+17038870388">(703) 887-0388</a>
+        </div>
+        <div class="card contact-card">
+          <span class="label">LinkedIn</span>
+          <a href="https://www.linkedin.com/in/sanjna-rachakonda/" target="_blank">linkedin.com/in/sanjna-rachakonda</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Built from resume content and styled as a polished interactive one-page portfolio.
+    </footer>
+  </div>
+</body>
+</html>
